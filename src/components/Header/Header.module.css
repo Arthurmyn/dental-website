@@ -1,0 +1,372 @@
+/* ───────────── Full header (≥1100px) ───────────── */
+.header {
+  position: relative;
+  z-index: 20;
+  height: 131px;
+  padding: 0 22px 0 23px;
+  background: var(--surface);
+  border-radius: 0 0 20px 20px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  height: 78px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 19px;
+  flex: none;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  width: 96px;
+}
+
+.tagline {
+  margin-left: 19px;
+  padding-left: 11px;
+  border-left: 1px solid #e6e8eb;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: #77797d;
+  letter-spacing: 0.005em;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.iconCircle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f2f4f5;
+  color: var(--teal);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+a.iconCircle:hover,
+button.iconCircle:hover,
+.location:hover .iconCircle,
+.phone:hover .iconCircle {
+  background: var(--teal-100);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-size: 11.5px;
+  line-height: 15px;
+  color: #6e7176;
+  letter-spacing: 0.01em;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.locationChevron {
+  flex: none;
+  margin-left: 4px;
+  color: var(--teal);
+  transition: transform var(--t) var(--ease);
+}
+
+.location:hover .locationChevron {
+  transform: translate(2px, -2px);
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-left: 22px;
+  width: 208px;
+}
+
+.phone .strong {
+  font-size: 15.5px;
+}
+
+.eye {
+  margin-left: 18px;
+}
+
+.cta {
+  margin-left: 19px;
+  width: 175px;
+  height: 43px;
+  font-size: 13.5px;
+}
+
+/* Navigation row */
+.navRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 53px;
+  padding-bottom: 1px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 14.8px;
+  line-height: 24px;
+  color: #2b2c2f;
+  letter-spacing: -0.005em;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.navLink:hover,
+.navLink[aria-expanded='true'] {
+  color: var(--teal);
+}
+
+.navChevron {
+  margin-left: 2px;
+  transition: transform var(--t) var(--ease);
+}
+
+.navLink[aria-expanded='true'] .navChevron {
+  transform: rotate(180deg);
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.promo {
+  font-weight: 600;
+  font-size: 13px;
+  color: #2b2c2f;
+  letter-spacing: 0.005em;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.promo:hover {
+  color: var(--teal);
+}
+
+/* Popover menus */
+.menu {
+  padding: 8px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgb(20 30 40 / 0.06),
+    0 12px 32px rgb(20 30 40 / 0.1);
+}
+
+.menuLink {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.menuLink:hover {
+  background: var(--teal-50);
+}
+
+.menuMeta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ───────────── Compact sticky bar (desktop, after scroll) ───────────── */
+.compactWrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  transform: translateY(-110%);
+  transition: transform 320ms var(--ease);
+  pointer-events: none;
+}
+
+.compactWrap[data-visible='true'] {
+  transform: none;
+  pointer-events: auto;
+}
+
+.compact {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 22px;
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 8px 28px rgb(20 30 40 / 0.05);
+}
+
+.compactLogo {
+  flex: none;
+  margin-right: 24px;
+}
+
+.compactCta {
+  margin-left: auto;
+  width: 176px;
+  height: 36px;
+  font-size: 13.5px;
+}
+
+/* ───────────── Mobile / tablet header (<1100px) ───────────── */
+.mobile {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .header,
+  .compactWrap {
+    display: none;
+  }
+
+  .mobile {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 12px 0 14px;
+    background: var(--surface);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 6px 24px rgb(20 30 40 / 0.04);
+  }
+
+  .mobile .brand {
+    gap: 12px;
+  }
+
+  .mobileActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobileCta {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  .burger {
+    background: var(--teal-50);
+  }
+
+  .drawer {
+    position: fixed;
+    inset: 64px 0 0;
+    overflow-y: auto;
+    padding: 20px 0 40px;
+    background: var(--page);
+    animation: drawer-in var(--t) var(--ease);
+  }
+
+  .drawerNav li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .drawerNav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 4px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .drawerInfo {
+    display: grid;
+    gap: 6px;
+    margin-top: 24px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 20px;
+  }
+
+  .drawerInfo .promo {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 479px) {
+  .mobileCta {
+    display: none;
+  }
+
+  .mobileBar {
+    padding: 0 10px 0 12px;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
