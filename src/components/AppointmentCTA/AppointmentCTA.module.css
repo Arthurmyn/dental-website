@@ -1,0 +1,149 @@
+.section {
+  padding: 80px 0 77.5px;
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: 473px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, #0d6686 0%, #0f6f8e 50%, #127a99 100%);
+  color: #fff;
+}
+
+/* Wave bands, traced from the reference; each side keeps its height-based scale. */
+.waves {
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  height: 100%;
+  width: calc(100% * 300 / 990);
+  min-width: 300px;
+  fill: #fff;
+  fill-opacity: 0.22;
+  overflow: visible;
+}
+
+.wavesLeft {
+  left: 0;
+}
+
+.wavesRight {
+  right: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50.5px;
+  text-align: center;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatar {
+  width: 39px;
+  height: 39px;
+  overflow: hidden;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 50%;
+}
+
+.avatar + .avatar {
+  margin-left: -3px;
+}
+
+.title {
+  margin-top: 35.5px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 47.7px;
+  letter-spacing: -0.04em;
+}
+
+.text {
+  margin-top: 16px;
+  max-width: 560px;
+  font-size: 14.5px;
+  line-height: 20.7px;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.button {
+  width: 258px;
+  height: 57px;
+  margin-top: 39.5px;
+  font-size: 14.5px;
+}
+
+@media (max-width: 1099px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .banner {
+    height: auto;
+    padding-bottom: 52px;
+  }
+
+  .waves {
+    opacity: 0.85;
+  }
+
+  .content {
+    padding-inline: 32px;
+  }
+
+  .title {
+    font-size: clamp(30px, 4.6vw, 44px);
+    line-height: 1.08;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0;
+  }
+
+  .banner {
+    border-radius: 22px;
+    padding-bottom: 40px;
+  }
+
+  .waves {
+    width: 45%;
+    min-width: 0;
+    opacity: 0.6;
+  }
+
+  .content {
+    padding: 40px 20px 0;
+  }
+
+  .br {
+    display: none;
+  }
+
+  .title {
+    margin-top: 26px;
+    font-size: 30px;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .text {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 300px;
+    margin-top: 28px;
+  }
+}
