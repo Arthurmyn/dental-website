@@ -14,6 +14,7 @@ import { abayevich } from './abayevich';
 import { tengrium } from './tengrium';
 import { aksholakovna } from './aksholakovna';
 import { dzen } from './dzen';
+import { ortholine } from './ortholine';
 
 export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   demo,
@@ -24,4 +25,5 @@ export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   tengrium,
   aksholakovna,
   dzen,
+  ortholine,
 };
