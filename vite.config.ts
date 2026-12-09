@@ -49,12 +49,26 @@ function clinicProfile(requested: string | undefined): Plugin {
       }
       return null;
     },
+    // `vite preview` of the all-clinics build: /nrd → /nrd/, the same 308 Vercel sends (trailingSlash).
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        // No @types/node in this project, so the request is typed by the one field used here.
+        const url = (req as { url?: string }).url ?? '';
+        const id = url.match(/^\/([\w-]+)(\?.*)?$/)?.[1];
+        if (!id || !CLINICS[id]) return next();
+        res.statusCode = 308;
+        res.setHeader('Location', `/${id}/${url.slice(id.length + 1)}`);
+        res.end();
+      });
+    },
     transformIndexHtml: (html) =>
       html.replace('%CLINIC_TITLE%', escapeHtml(title)).replace('%CLINIC_DESCRIPTION%', escapeHtml(description)),
   };
 }
 
 export default defineConfig(({ mode }) => ({
+  // Multi-page: unknown paths are 404s rather than the root page (matches the static deploy).
+  appType: 'mpa',
   // loadEnv with the 'CLINIC' prefix reads CLINIC from the shell (and .env files, if any).
   plugins: [react(), clinicProfile(loadEnv(mode, '.', 'CLINIC').CLINIC?.trim())],
 }));
