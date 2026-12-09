@@ -69,6 +69,7 @@ export type ClinicProfile = {
   /** «Почему пациенты выбирают нас»: exactly three cards. */
   reasons: readonly [Reason, Reason, Reason];
 
+  /** Hidden (section and menu item) when null, e.g. while the founder is unknown. */
   founder: {
     name: string;
     role: string;
@@ -76,7 +77,7 @@ export type ClinicProfile = {
     quote: string;
     fullTextUrl: string | null;
     photo?: string;
-  };
+  } | null;
 
   services: {
     treatment: { title: string; items: readonly [string, string, string] };

@@ -47,7 +47,7 @@ export const NAV: NavItem[] = [
     href: '#why',
     children: [
       { label: 'Почему мы', href: '#why' },
-      { label: 'Обращение основателя', href: '#founder' },
+      ...(FOUNDER ? [{ label: 'Обращение основателя', href: '#founder' }] : []),
       { label: 'Контакты', href: '#contacts' },
     ],
   },

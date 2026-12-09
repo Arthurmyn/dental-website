@@ -4,6 +4,7 @@ import { ArrowUpRight } from '../ui/Icons';
 import styles from './FounderSection.module.css';
 
 export function FounderSection() {
+  if (!FOUNDER) return null;
   return (
     <section id="founder" className="container" aria-labelledby="founder-title">
       <figure className={styles.card}>
