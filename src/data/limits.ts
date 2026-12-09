@@ -13,7 +13,7 @@ const lines = (label: string, value: Lines | readonly string[], max: number): Ch
 export function limitViolations(profile: ClinicProfile): string[] {
   const { clinic, hero, reasons, founder, services } = profile;
   const checks: Check[] = [
-    ...lines('Название в шапке', clinic.nameLines, 12),
+    ...lines('Название в шапке', clinic.nameLines, 13),
     ...lines('Подпись у логотипа', clinic.tagline, 24),
     ['Город с предлогом', clinic.cityIn, 14],
     ['Короткий адрес', clinic.address, 20],
@@ -32,9 +32,9 @@ export function limitViolations(profile: ClinicProfile): string[] {
     ]),
     ['Основатель, должность', founder?.role, 70],
     ['Обращение основателя', founder?.quote, 280],
-    ...[services.treatment, services.implants, services.prosthetics].flatMap((block) =>
-      lines(`Услуги «${block.title}»`, block.items, 28),
-    ),
+    ...[services.treatment, services.prosthetics].flatMap((block) => lines(`Услуги «${block.title}»`, block.items, 28)),
+    // The dark implants card is the narrowest column.
+    ...lines(`Услуги «${services.implants.title}»`, services.implants.items, 20),
     ['Тёмная карточка, заголовок', services.featured.title, 14],
     ['Тёмная карточка, описание', services.featured.description, 40],
     ...lines('Популярная услуга', services.popular, 26),
