@@ -1,0 +1,352 @@
+.section {
+  padding: 120px 0 73.5px;
+}
+
+.title {
+  margin-bottom: 24px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 52px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 167fr 191fr 167fr 259fr;
+  grid-template-rows: 256px 256px;
+  grid-template-areas:
+    'treat treat ct popular'
+    'impl prosth prosth popular';
+  gap: 15px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 28px 28px 27px;
+  border-radius: 20px;
+  background: var(--surface);
+  transition:
+    box-shadow var(--t) var(--ease),
+    transform var(--t) var(--ease);
+}
+
+.card:hover {
+  box-shadow: 0 16px 36px rgb(20 40 60 / 0.06);
+}
+
+.treatment {
+  grid-area: treat;
+}
+
+.ct {
+  grid-area: ct;
+}
+
+.popular {
+  grid-area: popular;
+  padding-inline: 26.5px;
+  padding-bottom: 26.5px;
+}
+
+.implants {
+  grid-area: impl;
+}
+
+.prosthetics {
+  grid-area: prosth;
+}
+
+/* Card heading with the small teal arrow on the right */
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 28px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.headArrow {
+  flex: none;
+  margin: 3px -3.5px 0 0;
+  color: var(--teal);
+  transition: transform var(--t) var(--ease);
+}
+
+.cardHead:hover .headArrow {
+  transform: translate(2px, -2px);
+}
+
+.cardHead:hover .cardTitle {
+  color: var(--teal);
+}
+
+/* Link rows */
+.list {
+  margin-top: auto;
+}
+
+.list li + li {
+  border-top: 1px solid #eceef1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 39.5px;
+  font-size: 15.5px;
+  color: #404247;
+  letter-spacing: -0.005em;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.chevron {
+  flex: none;
+  margin-right: -4px;
+  color: #6c9aa6;
+  transition: transform var(--t) var(--ease);
+}
+
+.row:hover {
+  color: var(--teal);
+}
+
+.row:hover .chevron {
+  transform: translateX(3px);
+  color: var(--teal);
+}
+
+/* Dark photo cards */
+.dark {
+  color: #fff;
+  background: var(--dark-card);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transition: transform 600ms var(--ease);
+}
+
+.dark:hover .media {
+  transform: scale(1.04);
+}
+
+.dark .cardTitle {
+  color: #fff;
+}
+
+.dark .headArrow,
+.dark .chevron {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.listDark li + li {
+  border-top-color: rgb(255 255 255 / 0.28);
+}
+
+.listDark .row {
+  color: rgb(255 255 255 / 0.94);
+}
+
+.listDark .row:hover,
+.dark .cardHead:hover .cardTitle {
+  color: #cfeef7;
+}
+
+.roundArrow {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.82);
+  color: var(--teal);
+  transition:
+    background-color var(--t-fast) var(--ease),
+    transform var(--t) var(--ease);
+}
+
+.ct:hover .roundArrow {
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.ctBody,
+.implantsBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.ctText {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 21.5px;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.price {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 28px;
+  letter-spacing: 0.01em;
+}
+
+.priceNote {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.implantsBody {
+  padding-top: 0;
+}
+
+.implantsBody .cardTitle {
+  line-height: 22px;
+}
+
+.implantsBody .headArrow {
+  margin-top: 4px;
+}
+
+/* Popular services */
+.pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13.5px;
+  margin-top: 18.5px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 33px;
+  padding: 0 12.5px;
+  border-radius: 999px;
+  background: var(--teal-50);
+  font-size: 16px;
+  color: #34383c;
+  letter-spacing: -0.005em;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.pill:hover {
+  background: var(--teal-100);
+  color: var(--teal-hover);
+}
+
+.all {
+  align-self: flex-start;
+  margin-top: auto;
+  width: 134px;
+  height: 43px;
+  font-size: 13.5px;
+}
+
+/* ───────── Tablet ───────── */
+@media (max-width: 1099px) {
+  .section {
+    padding: 88px 0 64px;
+  }
+
+  .title {
+    font-size: clamp(36px, 5.4vw, 52px);
+    line-height: 1;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(256px, auto);
+    grid-template-areas:
+      'treat ct'
+      'impl prosth'
+      'popular popular';
+  }
+
+  .pills {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+}
+
+/* ───────── Mobile ───────── */
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 0 48px;
+  }
+
+  .title {
+    margin-bottom: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      'treat'
+      'ct'
+      'impl'
+      'prosth'
+      'popular';
+    gap: 10px;
+  }
+
+  .card {
+    padding: 24px 22px 22px;
+  }
+
+  .treatment,
+  .prosthetics {
+    gap: 36px;
+  }
+
+  .ct,
+  .implants {
+    min-height: 280px;
+  }
+
+  .cardTitle {
+    font-size: 21px;
+    line-height: 26px;
+  }
+
+  .row {
+    height: 46px;
+    font-size: 15.5px;
+  }
+
+  .pill {
+    font-size: 15px;
+  }
+}
