@@ -57,7 +57,7 @@ export type ClinicProfile = {
   hero: {
     /** Heading before the city: «Экспертная стоматология» → «… в Астане». */
     titleStart: string;
-    /** Two lines max, ~100 characters. */
+    /** Two lines max, ≤ 91 characters (see limits.ts). */
     lead: string;
     /**
      * Five cards under the hero. Cards 1, 3, 5 carry a tooth picture and a small caption;

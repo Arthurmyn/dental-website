@@ -23,7 +23,8 @@ export function limitViolations(profile: ClinicProfile): string[] {
     ['Юрлицо', clinic.company, 40],
     ['Акция', clinic.promo, 30],
     ['Заголовок первого экрана', hero.titleStart, 25],
-    ['Текст первого экрана', hero.lead, 100],
+    // Two lines at 1440 px: 91 characters fit, 100 already wrap onto a third line.
+    ['Текст первого экрана', hero.lead, 91],
     ...hero.cards.flatMap((card, i) => lines(`Карточка ${i + 1}`, card, i % 2 === 0 ? 16 : 12)),
     // A one-line reason title wraps onto two lines by itself, so it may be twice as long.
     ...reasons.flatMap((r, i) => [
