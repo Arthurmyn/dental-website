@@ -92,10 +92,10 @@
 .portrait {
   position: absolute;
   z-index: 0;
-  left: 615px;
-  top: 0;
-  width: 488px;
-  height: 539px;
+  left: 638px;
+  top: 50px;
+  width: 443px;
+  height: 489px;
 }
 
 /* ── Feature cards ── */
