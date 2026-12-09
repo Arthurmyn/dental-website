@@ -209,6 +209,8 @@
     height: auto;
     aspect-ratio: 424 / 400;
     margin-top: 8px;
+    /* The photo is cut at the waist; on desktop the cards hide that edge, here it fades out. */
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
 
   .features {
@@ -235,7 +237,8 @@
   .features {
     grid-column: 1 / -1;
     grid-template-columns: repeat(6, 1fr);
-    margin-top: -20px;
+    /* Leaves room for the tooth icons, which stick out 32–42px above the cards. */
+    margin-top: 12px;
     padding-top: 40px;
   }
 
