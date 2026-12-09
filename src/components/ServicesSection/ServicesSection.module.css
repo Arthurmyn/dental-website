@@ -47,6 +47,21 @@
   grid-area: ct;
 }
 
+/* Scrim under the text: keeps white text readable on light photos. */
+.ct::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to top, rgb(16 26 38 / 0.78) 0%, rgb(16 26 38 / 0.45) 42%, rgb(16 26 38 / 0) 72%);
+  pointer-events: none;
+}
+
+.ct .ctBody,
+.ct .roundArrow {
+  z-index: 1;
+}
+
 .popular {
   grid-area: popular;
   padding-inline: 26.5px;
