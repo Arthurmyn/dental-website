@@ -13,6 +13,7 @@ import { zhaner } from './zhaner';
 import { abayevich } from './abayevich';
 import { tengrium } from './tengrium';
 import { aksholakovna } from './aksholakovna';
+import { dzen } from './dzen';
 
 export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   demo,
@@ -22,4 +23,5 @@ export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   abayevich,
   tengrium,
   aksholakovna,
+  dzen,
 };
