@@ -1,0 +1,50 @@
+/* Shared pill buttons. Sizes are set by the calling component. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--teal);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--teal-hover);
+}
+
+.light {
+  background: #fff;
+  color: var(--ink);
+}
+
+.light:hover {
+  background: #eef6f9;
+}
+
+.icon {
+  flex: none;
+  transition: transform var(--t) var(--ease);
+}
+
+.button:hover .icon {
+  transform: translate(2px, -2px);
+}

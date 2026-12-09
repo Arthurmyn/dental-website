@@ -1,0 +1,28 @@
+.root {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  z-index: 30;
+  min-width: 240px;
+  padding-top: 10px;
+}
+
+.panel.end {
+  left: auto;
+  right: -16px;
+}
+
+.panel[data-open='true'] {
+  animation: drop-in var(--t) var(--ease);
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
