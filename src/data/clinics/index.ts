@@ -16,6 +16,7 @@ import { aksholakovna } from './aksholakovna';
 import { dzen } from './dzen';
 import { ortholine } from './ortholine';
 import { galata } from './galata';
+import { onedent } from './onedent';
 
 export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   demo,
@@ -28,4 +29,5 @@ export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   dzen,
   ortholine,
   galata,
+  onedent,
 };
