@@ -8,8 +8,10 @@
 import type { ClinicProfile } from '../types';
 import { demo } from './demo';
 import { izumrud } from './izumrud';
+import { nrd } from './nrd';
 
 export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   demo,
   izumrud,
+  nrd,
 };
