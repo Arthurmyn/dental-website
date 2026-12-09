@@ -6,18 +6,49 @@
 |---|---|
 | Анкета (заполняете вы) | `clinics/<id>.md`, копия `clinics/_ШАБЛОН.md` |
 | Данные клиники в коде | `src/data/clinics/<id>.ts` |
-| **Какая клиника сейчас на сайте** | `src/data/active.ts`: одна строка |
+| Список всех клиник | `src/data/clinics/index.ts` |
+| **Какая клиника на сайте по умолчанию** | `src/data/active.ts`: одна строка |
 | Нейтральное демо без клиники | профиль `demo` |
 
-## Порядок
+## Готовые клиники
+
+| id | Клиника | Адрес |
+|---|---|---|
+| `izumrud` | Izumrud | пр. Туран, 52 |
+| `nrd` | NRD Clinic | пр. Улы Дала, 35 |
+| `zhaner` | Zhan Er | пр. Улы Дала, 35А |
+| `abayevich` | Dr. Abayevich | пр. Мангилик Ел, 42 |
+| `tengrium` | Tengrium Dental Clinic | ул. Кайыма Мухамедханова, 15 |
+| `aksholakovna` | Dr. Aksholakovna | пр. Улы Дала, 54 |
+| `dzen` | Dzen Dental Clinic | пр. Туран, 50/4 |
+| `ortholine` | OrthoLine | Кабанбай батыра, 58А |
+| `galata` | Galata Dent | ул. Толе би, 18 |
+| `onedent` | One Dent | пр. Улы Дала, 58/1 |
+| `demo` | без клиники | — |
+
+В каждой анкете `clinics/<id>.md` есть раздел **«Что уточнить у клиники»**: это вопросы для встречи.
+
+## Показать клинику, ничего не меняя в коде
+
+```sh
+CLINIC=nrd npm run dev        # сайт NRD Clinic на http://localhost:5173
+CLINIC=onedent npm run build  # сборка для One Dent в папку dist/
+```
+
+Без `CLINIC=` показывается клиника из `src/data/active.ts`. Если в тексте клиники что-то длиннее лимита, при запуске будет предупреждение `⚠ лимит: …`.
+
+## Новая клиника
 
 1. Скопировать `_ШАБЛОН.md` → `clinics/<новая-клиника>.md` и заполнить.
-2. Отдать файл Claude. Он создаст `src/data/clinics/<id>.ts`, переключит `active.ts`, проверит вёрстку и сделает коммит.
-3. Каждое переключение помечается тегом `clinic/<id>`.
+2. Отдать файл Claude. Он создаст `src/data/clinics/<id>.ts`, добавит клинику в список, проверит вёрстку и сделает коммит.
+3. Коммит с клиникой помечается тегом `clinic/<id>`.
 
-## Откат к прошлой клинике
+## Клиника согласилась: сделать её основной
 
-- **Быстро.** Поменять одну строку в `src/data/active.ts`, например:
-  `export { izumrud as activeClinic } from './clinics/izumrud';`
-- **Полностью, как было в момент показа.** `git checkout clinic/izumrud` смотрит снимок; вернуться обратно — `git checkout main`.
-- **Список всех клиник:** `git tag -l "clinic/*"`.
+Поменять одну строку в `src/data/active.ts`, например:
+`export { nrd as activeClinic } from './clinics/nrd';`
+
+## Откат
+
+- **Вернуть данные клиники, как было на момент тега:** `git checkout clinic/<id>`, затем `CLINIC=<id> npm run dev`. Вернуться обратно — `git checkout main`.
+- **Список тегов:** `git tag -l "clinic/*"`.
