@@ -1,0 +1,301 @@
+/*
+ * Desktop: an absolutely positioned composition drawn on a 1200×724 grid.
+ * --u is one design pixel, so the whole composition scales with the container
+ * (it equals 1px at the full 1200px container width).
+ */
+.section {
+  container-type: inline-size;
+}
+
+.stage {
+  --u: calc(100cqw / 1200);
+  position: relative;
+  height: calc(724 * var(--u));
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: calc(78 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-size: max(13px, calc(14.5 * var(--u)));
+  line-height: calc(18 * var(--u));
+  color: #55575b;
+  letter-spacing: -0.005em;
+}
+
+.label::before {
+  content: '';
+  width: calc(19 * var(--u));
+  height: 1px;
+  background: currentColor;
+}
+
+.title,
+.since {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+
+.title {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: calc(147 * var(--u));
+  display: flex;
+  flex-direction: column;
+  font-size: calc(54 * var(--u));
+  line-height: calc(54 * var(--u));
+}
+
+.indent {
+  padding-left: calc(153 * var(--u));
+}
+
+.since {
+  position: absolute;
+  z-index: 2;
+  left: calc(700.5 * var(--u));
+  top: calc(549 * var(--u));
+  font-size: calc(52 * var(--u));
+  line-height: calc(51.6 * var(--u));
+}
+
+/* Tooth illustration. Its background is baked in and equals the page colour. */
+.tooth {
+  position: absolute;
+  z-index: 0;
+  left: calc(340.6 * var(--u));
+  top: calc(111.5 * var(--u));
+  width: calc(418.2 * var(--u));
+}
+
+.tooth img {
+  width: 100%;
+  height: auto;
+}
+
+.photo {
+  position: absolute;
+  z-index: 1;
+  left: calc(700.5 * var(--u));
+  top: calc(201 * var(--u));
+  width: calc(224 * var(--u));
+  height: calc(314 * var(--u));
+  border-radius: calc(22 * var(--u));
+}
+
+.card {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(22 * var(--u)) calc(23.5 * var(--u)) calc(20.5 * var(--u));
+  border-radius: calc(24 * var(--u));
+  transition: transform var(--t) var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.toneBlue {
+  background: var(--pastel-blue);
+}
+
+.toneGrey {
+  background: var(--pastel-grey);
+}
+
+.toneSky {
+  background: var(--pastel-sky);
+}
+
+.cardTeam {
+  left: 0;
+  top: calc(284.8 * var(--u));
+  width: calc(224 * var(--u));
+  height: calc(355 * var(--u));
+}
+
+.cardDiagnostics {
+  left: calc(275 * var(--u));
+  top: calc(516 * var(--u));
+  width: calc(250 * var(--u));
+  height: calc(207 * var(--u));
+}
+
+.cardLab {
+  left: calc(974.5 * var(--u));
+  top: calc(119 * var(--u));
+  width: calc(225.5 * var(--u));
+  height: calc(319 * var(--u));
+}
+
+.cardTitle {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: calc(19.5 * var(--u));
+  line-height: calc(23.4 * var(--u));
+  letter-spacing: -0.02em;
+  color: #26292d;
+}
+
+.cardText {
+  font-size: calc(13.6 * var(--u));
+  line-height: calc(19.8 * var(--u));
+  color: #555960;
+  letter-spacing: -0.003em;
+}
+
+/* ───────── Tablet & mobile: same pieces, re-flowed ───────── */
+@media (max-width: 1099px) {
+  .stage {
+    --u: 1px;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      'label label label label label label'
+      'title title title title title title'
+      'tooth tooth tooth photo photo photo'
+      'since since since since since since'
+      'team team diag diag lab lab';
+    column-gap: 12px;
+    padding-top: 56px;
+  }
+
+  .label,
+  .title,
+  .since,
+  .tooth,
+  .photo,
+  .card {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
+  .label {
+    grid-area: label;
+  }
+
+  .title {
+    grid-area: title;
+    margin-top: 28px;
+    font-size: clamp(40px, 6vw, 54px);
+    line-height: 1;
+  }
+
+  .indent {
+    padding-left: 2.4em;
+  }
+
+  /* Only the left part of the tooth is free of the photo cut-out: crop to it and fade the root. */
+  .tooth {
+    grid-area: tooth;
+    justify-self: end;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 8px;
+    aspect-ratio: 594 / 760;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 98%);
+  }
+
+  .tooth img {
+    width: 116.2%;
+    max-width: none;
+  }
+
+  .photo {
+    grid-area: photo;
+    align-self: center;
+    width: min(100%, 260px);
+    height: auto;
+    aspect-ratio: 224 / 314;
+    margin-left: -6%;
+    border-radius: 22px;
+  }
+
+  .since {
+    grid-area: since;
+    margin: 32px 0 32px;
+    font-size: clamp(36px, 5.4vw, 52px);
+    line-height: 1;
+  }
+
+  .card {
+    width: auto;
+    height: auto;
+    min-height: 260px;
+    padding: 22px 22px 20px;
+    border-radius: 24px;
+    gap: 40px;
+  }
+
+  .cardTeam {
+    grid-area: team;
+  }
+
+  .cardDiagnostics {
+    grid-area: diag;
+  }
+
+  .cardLab {
+    grid-area: lab;
+  }
+
+  .cardTitle {
+    font-size: 19px;
+    line-height: 23px;
+  }
+
+  .cardText {
+    font-size: 14.5px;
+    line-height: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'label label'
+      'title title'
+      'tooth photo'
+      'since since'
+      'team team'
+      'diag diag'
+      'lab lab';
+    row-gap: 10px;
+    padding-top: 40px;
+  }
+
+  .label,
+  .title,
+  .tooth,
+  .photo,
+  .since {
+    margin-block: 0;
+  }
+
+  .title {
+    margin-bottom: 8px;
+  }
+
+  .since {
+    margin: 18px 0 10px;
+  }
+
+  .card {
+    min-height: 0;
+    gap: 28px;
+  }
+}
