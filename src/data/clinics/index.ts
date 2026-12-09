@@ -10,10 +10,12 @@ import { demo } from './demo';
 import { izumrud } from './izumrud';
 import { nrd } from './nrd';
 import { zhaner } from './zhaner';
+import { abayevich } from './abayevich';
 
 export const CLINICS: Readonly<Record<string, ClinicProfile>> = {
   demo,
   izumrud,
   nrd,
   zhaner,
+  abayevich,
 };
