@@ -1,5 +1,5 @@
-import ctCard from '../../assets/ct-card.jpg';
-import implantCard from '../../assets/implant-card.jpg';
+import ctCard from '../../assets/card-ct.webp';
+import implantCard from '../../assets/card-implant.webp';
 import { SERVICES } from '../../data/content';
 import { ArrowUpRight, ChevronRight } from '../ui/Icons';
 import btn from '../ui/Button.module.css';

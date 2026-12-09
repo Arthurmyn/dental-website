@@ -1,4 +1,4 @@
-import toothLarge from '../../assets/tooth-large.jpg';
+import toothLarge from '../../assets/tooth-large.webp';
 import { GroupPlaceholder } from '../ui/Placeholders';
 import { CLINIC, REASONS } from '../../data/content';
 import styles from './WhyChooseUs.module.css';

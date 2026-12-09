@@ -1,3 +1,4 @@
+import heroPerson from '../../assets/hero-person.webp';
 import { CLINIC, HERO } from '../../data/content';
 import { CutoutPlaceholder } from '../ui/Placeholders';
 import { ArrowRight } from '../ui/Icons';
@@ -28,7 +29,7 @@ export function Hero() {
           </div>
         </div>
 
-        <CutoutPlaceholder variant="patient" className={styles.portrait} alt="Фото пациентки — заглушка, будет заменено" />
+        <CutoutPlaceholder variant="patient" src={heroPerson} className={styles.portrait} alt="" />
 
         <FeatureCards />
       </div>

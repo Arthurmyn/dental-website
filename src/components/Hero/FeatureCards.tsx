@@ -1,6 +1,6 @@
-import toothCt from '../../assets/tooth-ct.png';
-import implantIcon from '../../assets/implant-icon.png';
-import toothWhite from '../../assets/tooth-white.png';
+import toothCt from '../../assets/tooth-ct.webp';
+import implantIcon from '../../assets/implant.webp';
+import toothWhite from '../../assets/tooth-white.webp';
 import { HERO, type Lines } from '../../data/content';
 import styles from './Hero.module.css';
 
